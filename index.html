@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Портфоліо Юлії Снісар</title>
-<meta name="claude:search" content="Портфоліо дизайнерки сайтів, рекламної графіки та дописів для соцмереж. Темна сторінка в стилі стрімінгового каталогу: заставка, де ім'я розсипається на червоні стрічки світла, стіна постерів на першому екрані, ряди карток проєктів, вікно з деталями кейсу та галерея дописів. Схоже на головну сторінку сервісу серіалів.">
+<meta name="claude:search" content="Портфоліо дизайнерки сайтів, рекламної графіки та дописів для соцмереж. Темна сторінка в стилі стрімінгового каталогу: заставка, де ім'я розсипається на червоні стрічки світла, стіна постерів на першому екрані, ряди карток проєктів і вертикальних моушн-відео, вікно з деталями кейсу та галерея дописів. Схоже на головну сторінку сервісу серіалів.">
 <meta name="description" content="Портфоліо Юлії Снісар. Вебдизайн, рекламна графіка та моушн для брендів. Україна, працюю віддалено.">
 <meta name="theme-color" content="#141414">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,6 +21,7 @@ a{color:inherit}
 img{max-width:100%}
 button{font:inherit;color:inherit;cursor:pointer}
 svg{flex:none}
+[hidden]{display:none!important}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
 
 /* header */
@@ -125,9 +126,18 @@ body.ready .info>*{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
 .pbtn svg{width:18px;height:18px}
 .sub{display:block;margin-top:10px;font-size:15px;line-height:1.4;color:var(--muted)}
 .post{display:block;height:clamp(210px,21vw,300px);aspect-ratio:var(--a);padding:0;border:0;border-radius:4px;background-repeat:no-repeat;background-color:#222;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.mcard{display:block;width:calc(clamp(300px,30vw,440px) * 9 / 16);padding:0;border:0;background:none;text-align:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.vpic{position:relative;display:block;aspect-ratio:9/16;border-radius:6px;overflow:hidden;background:#222}
+.vpic img,.vpic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vpic video{opacity:0;transition:opacity .3s}
+.mcard.on video{opacity:1}
+.vpic::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#000d,#0000 40%);pointer-events:none}
+.vpic .ttl{right:14px;bottom:62px;font-size:clamp(20px,1.7vw,26px)}
+.vpic .pbtn{left:14px;right:auto;bottom:12px}
+.dur{position:absolute;z-index:1;top:10px;right:10px;padding:2px 7px;border-radius:3px;background:#000b;font-size:13px}
 @media(hover:hover){
- .card:hover,.post:hover{transform:scale(1.05);position:relative;z-index:2}
- .card:hover .pbtn,.card:focus-visible .pbtn{opacity:1;transform:none}
+ .card:hover,.post:hover,.mcard:hover{transform:scale(1.05);position:relative;z-index:2}
+ .card:hover .pbtn,.card:focus-visible .pbtn,.mcard:hover .pbtn,.mcard:focus-visible .pbtn{opacity:1;transform:none}
  .card:hover .comp .t:nth-child(odd){transform:translateY(-10%)}
  .card:hover .comp .t:nth-child(even){transform:translateY(10%)}
 }
@@ -195,6 +205,7 @@ select{min-height:44px;padding:0 12px;border:1px solid #4d4d4d;border-radius:4px
 .lbbar .x{position:static;background:#fff1}
 .stage{display:grid;place-items:center;padding:0 var(--g)}
 #art{display:block;height:min(calc(100svh - 150px),calc((100vw - 2 * var(--g)) / var(--a)));aspect-ratio:var(--a);background-repeat:no-repeat;border-radius:4px;box-shadow:0 20px 60px #000}
+#vid{display:block;height:min(calc(100svh - 150px),calc((100vw - 2 * var(--g)) * 16 / 9));aspect-ratio:9/16;background:#000;border-radius:4px;box-shadow:0 20px 60px #000}
 .lbctl{display:flex;align-items:center;justify-content:center;gap:18px;padding:12px;color:var(--soft)}
 .lbctl button{display:grid;place-items:center;width:48px;height:48px;border:1px solid #fff6;border-radius:50%;background:none}
 .lbctl button:hover{background:#fff1}
@@ -225,7 +236,7 @@ select{min-height:44px;padding:0 12px;border:1px solid #4d4d4d;border-radius:4px
 <header id="top">
  <a class="logo" href="#top" aria-label="Julia Snisar, на початок">Julia Snisar</a>
  <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Меню <svg><use href="#i-down"/></svg></button>
- <nav id="nav"><a href="#work">Роботи</a><a href="#sites">Сайти</a><a href="#about">Про мене</a><a href="#contact">Контакти</a></nav>
+ <nav id="nav"><a href="#work">Роботи</a><a href="#motion">Моушн</a><a href="#sites">Сайти</a><a href="#about">Про мене</a><a href="#contact">Контакти</a></nav>
  <a class="cta" href="https://t.me/juliasnisar" target="_blank" rel="noopener"><span class="l">Обговорити проєкт</span><span class="s">Написати</span></a>
 </header>
 
@@ -252,8 +263,12 @@ select{min-height:44px;padding:0 12px;border:1px solid #4d4d4d;border-radius:4px
 
 <div class="rows">
  <section class="row" id="work" aria-labelledby="h-work">
-  <h2 id="h-work">Вибрані роботи</h2>
+  <h2 id="h-work">Оформлення соц. мереж</h2>
   <div class="wrap"><button class="arr prev" type="button" aria-label="Попередні"><svg><use href="#i-left"/></svg></button><div class="track" id="cases" tabindex="0"></div><button class="arr next" type="button" aria-label="Наступні"><svg><use href="#i-right"/></svg></button></div>
+ </section>
+ <section class="row" id="motion" aria-labelledby="h-motion">
+  <h2 id="h-motion">Моушн-креативи</h2>
+  <div class="wrap"><button class="arr prev" type="button" aria-label="Попередні"><svg><use href="#i-left"/></svg></button><div class="track" id="motions" tabindex="0"></div><button class="arr next" type="button" aria-label="Наступні"><svg><use href="#i-right"/></svg></button></div>
  </section>
  <section class="row" id="sites-row" aria-labelledby="h-sites">
   <h2 id="h-sites"><span id="sites" style="position:relative;top:-20px"></span>Сайти</h2>
@@ -295,7 +310,7 @@ select{min-height:44px;padding:0 12px;border:1px solid #4d4d4d;border-radius:4px
 </section>
 <footer>
  <span>© Юлія Снісар</span>
- <div><a href="#work">Роботи</a><a href="#sites">Сайти</a><a href="#about">Про мене</a><a href="https://t.me/juliasnisar" target="_blank" rel="noopener">Telegram</a><a href="#top">Нагору</a></div>
+ <div><a href="#work">Роботи</a><a href="#motion">Моушн</a><a href="#sites">Сайти</a><a href="#about">Про мене</a><a href="https://t.me/juliasnisar" target="_blank" rel="noopener">Telegram</a><a href="#top">Нагору</a></div>
 </footer>
 </div>
 
@@ -308,7 +323,7 @@ select{min-height:44px;padding:0 12px;border:1px solid #4d4d4d;border-radius:4px
 
 <dialog id="lb" aria-labelledby="lbt">
  <div class="lbbar"><h3 id="lbt"></h3><button class="x" id="lbclose" type="button" aria-label="Закрити"><svg><use href="#i-x"/></svg></button></div>
- <div class="stage" id="stage"><i id="art" role="img"></i></div>
+ <div class="stage" id="stage"><i id="art" role="img"></i><video id="vid" controls playsinline preload="none" hidden></video></div>
  <div class="lbctl"><button id="lbprev" type="button" aria-label="Попередній"><svg><use href="#i-left"/></svg></button><span id="lbpos" aria-live="polite"></span><button id="lbnext" type="button" aria-label="Наступний"><svg><use href="#i-right"/></svg></button></div>
 </dialog>
 
@@ -350,6 +365,19 @@ const plural=n=>n%10===1&&n%100!==11?'допис':[2,3,4].includes(n%10)&&![12,1
 $('#cases').innerHTML=cases.map((c,i)=>`<button class="card" type="button" data-i="${i}"><span class="pic" style="--c:${c.c}"><span class="comp" style="${comp(c)}</span>${ico('logo').replace('<svg','<svg class="badge"')}<span class="ttl">${c.name}</span><span class="pbtn">${ico('i-play')}</span></span><span class="sub">${c.desc}</span></button>`).join('');
 $('#webs').innerHTML=sites.map(s=>`<a class="card" href="${s.url}" target="_blank" rel="noopener"><span class="pic"><img src="${M}${s.img}" alt="Перший екран сайту ${s.name}" loading="lazy"><span class="ttl">${s.name}</span><span class="pbtn">${ico('i-out')}</span></span><span class="sub">${s.desc} · ${s.host}</span></a>`).join('');
 $('#posts').innerHTML=posts.map((p,i)=>`<button class="post" type="button" data-i="${i}" style="${crop(p.c,p.k,p.s)}" aria-label="${p.c.name}, допис ${p.k+1}"></button>`).join('');
+const motion=[
+ {id:'cnu-blue',name:'CNU Blue',d:15},
+ {id:'cnu-logistics',name:'CNU Logistics',d:12},
+ {id:'rush',name:'RUSH',d:10},
+ {id:'shift',name:'SHIFT',d:10},
+ {id:'webdeluxe',name:'Web-Deluxe',d:18}
+].map(m=>({...m,v:M+'motion/'+m.id+'.mp4',img:M+'motion/'+m.id+'.jpg'}));
+$('#motions').innerHTML=motion.map((m,i)=>`<button class="mcard" type="button" data-i="${i}" aria-label="${m.name}, моушн-креатив, ${m.d} секунд"><span class="vpic"><img src="${m.img}" alt="" loading="lazy"><video muted playsinline loop preload="none" src="${m.v}"></video><span class="dur">0:${String(m.d).padStart(2,'0')}</span><span class="ttl">${m.name}</span><span class="pbtn">${ico('i-play')}</span></span><span class="sub">Моушн-креатив</span></button>`).join('');
+if(matchMedia('(hover: hover)').matches)$$('.mcard').forEach(c=>{
+ const v=c.querySelector('video');
+ c.addEventListener('mouseenter',()=>{if(reduce||document.body.classList.contains('paused'))return;v.play().then(()=>c.classList.add('on')).catch(()=>{})});
+ c.addEventListener('mouseleave',()=>{v.pause();c.classList.remove('on')});
+});
 const pick=i=>posts[(i*11)%posts.length];
 $('.wall').innerHTML=Array.from({length:6},(_,j)=>{const t=Array.from({length:7},(_,r)=>{const p=pick(j*7+r);return `<i class="t" style="${crop(p.c,p.k,p.s)}"></i>`}).join('');return `<div class="col">${t}${t}</div>`}).join('');
 
@@ -372,7 +400,14 @@ $$('.wrap').forEach(w=>{
 
 // lightbox
 const lb=$('#lb'),art=$('#art');let L=[],I=0;
-function showLb(){const p=L[I];art.setAttribute('style',crop(p.c,p.k,p.s));art.setAttribute('aria-label',p.c.name+', '+(p.k<0?'уся серія':'допис '+(p.k+1)));$('#lbpos').textContent=(I+1)+' / '+L.length}
+const vid=$('#vid');
+function showLb(){
+ const p=L[I];
+ if(p.mv){art.hidden=true;vid.hidden=false;vid.poster=p.mv.img;vid.src=p.mv.v;vid.setAttribute('aria-label',p.mv.name);vid.play().catch(()=>{})}
+ else{vid.pause();vid.hidden=true;art.hidden=false;art.setAttribute('style',crop(p.c,p.k,p.s));art.setAttribute('aria-label',p.c.name+', '+(p.k<0?'уся серія':'допис '+(p.k+1)))}
+ $('#lbpos').textContent=(I+1)+' / '+L.length;
+}
+lb.addEventListener('close',()=>{vid.pause();vid.removeAttribute('src');vid.load()});
 function openLb(list,i,title){L=list;I=i;$('#lbt').textContent=title;showLb();lb.showModal()}
 const step=d=>{I=(I+d+L.length)%L.length;showLb()};
 $('#lbprev').onclick=()=>step(-1);$('#lbnext').onclick=()=>step(1);$('#lbclose').onclick=()=>lb.close();
@@ -399,6 +434,7 @@ $('#sclose').onclick=()=>show.close();
 show.addEventListener('click',e=>{if(e.target===show)show.close()});
 $('#cases').onclick=e=>{const b=e.target.closest('.card');if(b)openShow(cases[b.dataset.i])};
 $('#posts').onclick=e=>{const b=e.target.closest('.post');if(b)openLb(posts,+b.dataset.i,'Дописи й креативи')};
+$('#motions').onclick=e=>{const b=e.target.closest('.mcard');if(!b)return;b.querySelector('video').pause();b.classList.remove('on');openLb(motion.map(mv=>({mv})),+b.dataset.i,'Моушн-креативи')};
 
 // copy email
 $('#copy').onclick=async()=>{const b=$('#copy');try{await navigator.clipboard.writeText('julia.snisar@gmail.com');b.textContent='Скопійовано'}catch(e){b.textContent='Не вдалося'}setTimeout(()=>{b.textContent='Копіювати'},1800)};
@@ -481,5 +517,6 @@ if(reduce||seen)ready();
 else{try{sessionStorage.setItem('js-intro','1')}catch(e){}runIntro()}
 }
 </script>
+<script data-goatcounter="https://juliasnisar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
