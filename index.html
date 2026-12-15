@@ -65,12 +65,16 @@ body.paused .col{animation-play-state:paused}
 .info{position:relative;width:min(760px,100%);padding:0 var(--g) clamp(64px,13vh,150px)}
 .kicker{display:flex;align-items:center;gap:10px;margin:0;color:var(--soft);font:500 20px/1 var(--head)}
 .kicker svg{width:32px;height:18px;color:var(--red)}
-h1{margin:14px 0 18px;font:400 clamp(64px,16vw,172px)/.86 var(--disp);letter-spacing:.005em}
+h1{margin:14px 0 18px;font:400 clamp(64px,16vw,156px)/.86 var(--disp);letter-spacing:.005em}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0;font-size:17px;color:var(--soft)}
 .meta b{color:#fff}
-.tag{border:1px solid #fff8;border-radius:3px;padding:2px 8px;font-size:14px}
+.genres{overflow:hidden;margin:0 0 26px}
+.genres p{display:flex;flex-wrap:wrap;row-gap:4px;margin:0 0 0 -22px;font-size:16px;color:var(--soft)}
+.genres span::before{content:'•';display:inline-block;width:22px;text-align:center;color:#777}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{padding:4px 11px;border:1px solid #ffffff2e;border-radius:999px;background:#ffffff12;font-size:13px;line-height:1.3;color:var(--soft)}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--red);display:inline-block;margin-right:6px;box-shadow:0 0 0 4px #e5091433}
-.lead{max-width:50ch;margin:16px 0 26px;font-size:clamp(16px,1.3vw,19px);color:var(--soft);text-shadow:0 1px 10px #000a}
+.lead{max-width:52ch;margin:16px 0 14px;font-size:clamp(16px,1.3vw,19px);color:var(--soft);text-shadow:0 1px 10px #000a}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px 0 20px;border:0;border-radius:4px;font-weight:500;font-size:18px;text-decoration:none;transition:background .2s}
 .btn svg{width:26px;height:26px}
@@ -85,7 +89,7 @@ body.paused #pause .pa,#pause .pl{display:none}
 body.paused #pause .pl{display:block}
 .js body:not(.ready) .info>*{opacity:0}
 body.ready .info>*{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
-.info>:nth-child(2){animation-delay:.07s}.info>:nth-child(3){animation-delay:.14s}.info>:nth-child(4){animation-delay:.21s}.info>:nth-child(5){animation-delay:.28s}
+.info>:nth-child(2){animation-delay:.07s}.info>:nth-child(3){animation-delay:.14s}.info>:nth-child(4){animation-delay:.21s}.info>:nth-child(5){animation-delay:.28s}.info>:nth-child(6){animation-delay:.35s}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}}
 @media(max-width:760px){
  .wall{left:-25%;right:-25%;top:-20%}
@@ -245,10 +249,11 @@ select{min-height:44px;padding:0 12px;border:1px solid #4d4d4d;border-radius:4px
  <div class="wall" aria-hidden="true"></div>
  <div class="shade"></div>
  <div class="info">
-  <p class="kicker"><svg><use href="#logo"/></svg>Портфоліо</p>
+  <p class="kicker"><svg><use href="#logo"/></svg>Дизайнерка з України</p>
   <h1>Julia Snisar</h1>
-  <p class="meta"><span><span class="dot"></span><b>Відкрита до проєктів</b></span><span><b>6</b> років у дизайні</span><span><b>200+</b> проєктів</span><span class="tag">Web · Graphic · Motion</span></p>
-  <p class="lead">Дизайнерка з України. Створюю сайти, рекламну графіку й анімацію для брендів: від першого ескізу до запуску.</p>
+  <p class="meta"><span><span class="dot"></span><b>Відкрита до проєктів</b></span><span><b>6</b> років у дизайні</span><span><b>100+</b> проєктів</span></p>
+  <p class="lead">Роблю сайти на Tilda, оформлення соцмереж і моушн-креативи для брендів. Беру проєкт від структури й текстів до дизайну та запуску.</p>
+  <div class="genres"><p><span>Веб-дизайн</span><span>Соцмережі</span><span>Моушн</span><span>Рекламні креативи</span></p></div>
   <div class="btns">
    <a class="btn play" href="#work"><svg><use href="#i-play"/></svg>Дивитися роботи</a>
    <a class="btn more" href="#about"><svg><use href="#i-info"/></svg>Про мене</a>
@@ -288,7 +293,7 @@ select{min-height:44px;padding:0 12px;border:1px solid #4d4d4d;border-radius:4px
   <p>В онлайн-школі EGELAND я відповідала за дизайн і оновлення сторінок курсів. Для маркетингових команд створюю рекламні креативи, презентації та серії дописів.</p>
  </div>
  <div>
-  <div class="stats"><div><b>6</b><span>років у дизайні</span></div><div><b>200+</b><span>реалізованих проєктів</span></div></div>
+  <div class="stats"><div><b>6</b><span>років у дизайні</span></div><div><b>100+</b><span>реалізованих проєктів</span></div></div>
   <div class="facts">
    <p><span>Напрями:</span> сайти, рекламна графіка, моушн</p>
    <p><span>Інструменти:</span> Figma, Tilda, Photoshop, Claude, ChatGPT</p>
@@ -341,9 +346,9 @@ const cases=[
  {id:'estate',name:'Real estate',desc:'Два візуальні напрями для агента з нерухомості',tags:'Нерухомість, два напрями',c:'#adbac5',grid:[3,2],aspect:1.2,cover:[0,1,2],sheets:2}
 ];
 const sites=[
- {name:'Kotto Capital',desc:'Інвестиції в нерухомість Дубая',url:'https://kotto-capital.com/eng',host:'kotto-capital.com',img:'site-kotto.jpg'},
- {name:'DJI Matrice 350 RTK',desc:'Продуктова сторінка',url:'https://systemex.pl/matrice_350_rtk',host:'systemex.pl',img:'site-dji.jpg'},
- {name:'Truck Nest',desc:'Каталог вантажівок',url:'https://truck-nest.com/',host:'truck-nest.com',img:'site-truck.jpg'}
+ {name:'Kotto Capital',desc:'Інвестиції в нерухомість Дубая',url:'https://kotto-capital.com/eng',img:'site-kotto.jpg',tags:['Веб-дизайн','Копірайт','Tilda']},
+ {name:'DJI Matrice 350 RTK',desc:'Продуктова сторінка',url:'https://systemex.pl/matrice_350_rtk',img:'site-dji.jpg',tags:['Веб-дизайн','Копірайт','Tilda']},
+ {name:'Truck Nest',desc:'Каталог вантажівок',url:'https://truck-nest.com/',img:'site-truck.jpg',tags:['Веб-дизайн','Копірайт']}
 ];
 
 // a crop of one post (k) or the whole sheet (k=-1) from a case's sprite sheet s
@@ -363,7 +368,7 @@ const plural=n=>n%10===1&&n%100!==11?'допис':[2,3,4].includes(n%10)&&![12,1
 
 // render rows
 $('#cases').innerHTML=cases.map((c,i)=>`<button class="card" type="button" data-i="${i}"><span class="pic" style="--c:${c.c}"><span class="comp" style="${comp(c)}</span>${ico('logo').replace('<svg','<svg class="badge"')}<span class="ttl">${c.name}</span><span class="pbtn">${ico('i-play')}</span></span><span class="sub">${c.desc}</span></button>`).join('');
-$('#webs').innerHTML=sites.map(s=>`<a class="card" href="${s.url}" target="_blank" rel="noopener"><span class="pic"><img src="${M}${s.img}" alt="Перший екран сайту ${s.name}" loading="lazy"><span class="ttl">${s.name}</span><span class="pbtn">${ico('i-out')}</span></span><span class="sub">${s.desc} · ${s.host}</span></a>`).join('');
+$('#webs').innerHTML=sites.map(s=>`<a class="card" href="${s.url}" target="_blank" rel="noopener" aria-label="${s.name}: ${s.desc}. Відкрити сайт"><span class="pic"><img src="${M}${s.img}" alt="Перший екран сайту ${s.name}" loading="lazy"><span class="ttl">${s.name}</span><span class="pbtn">${ico('i-out')}</span></span><span class="chips">${s.tags.map(t=>`<span class="chip">${t}</span>`).join('')}</span></a>`).join('');
 $('#posts').innerHTML=posts.map((p,i)=>`<button class="post" type="button" data-i="${i}" style="${crop(p.c,p.k,p.s)}" aria-label="${p.c.name}, допис ${p.k+1}"></button>`).join('');
 const motion=[
  {id:'cnu-blue',name:'CNU Blue',d:15},
