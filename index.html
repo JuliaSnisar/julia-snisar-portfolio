@@ -383,8 +383,7 @@ const motion=[
  {id:'cnu-blue',name:'CNU Blue',d:15},
  {id:'cnu-logistics',name:'CNU Logistics',d:12},
  {id:'rush',name:'RUSH',d:10},
- {id:'shift',name:'SHIFT',d:10},
- {id:'webdeluxe',name:'Web-Deluxe',d:18}
+ {id:'shift',name:'SHIFT',d:10}
 ].map(m=>({...m,v:M+'motion/'+m.id+'.mp4',img:M+'motion/'+m.id+'.jpg'}));
 $('#motions').innerHTML=motion.map((m,i)=>`<button class="mcard" type="button" data-i="${i}" aria-label="${m.name}, моушн-креатив, ${m.d} секунд"><span class="vpic"><img src="${m.img}" alt="" loading="lazy"><video muted playsinline loop preload="none" src="${m.v}"></video><span class="dur">0:${String(m.d).padStart(2,'0')}</span><span class="ttl">${m.name}</span><span class="pbtn">${ico('i-play')}</span></span><span class="sub">Моушн-креатив</span></button>`).join('');
 if(matchMedia('(hover: hover)').matches)$$('.mcard').forEach(c=>{
