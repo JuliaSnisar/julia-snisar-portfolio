@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сторінку не знайдено — Julia Snisar</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#141414">
+<link rel="icon" href="/julia-snisar-portfolio/favicon.ico" sizes="32x32">
+<link rel="icon" href="/julia-snisar-portfolio/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/julia-snisar-portfolio/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@600&family=Roboto:wght@400;500&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:radial-gradient(90% 60% at 50% 108%,#e5091466,#b2071026 45%,#0000 72%) #141414;color:#fff;font:18px/1.55 Roboto,"Helvetica Neue","Segoe UI",Arial,sans-serif}
+.logo{align-self:flex-start;padding:20px clamp(16px,4vw,60px);font:400 34px/1 "Bebas Neue",Oswald,Impact,sans-serif;color:#e50914;text-decoration:none}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px clamp(16px,4vw,60px) 96px;text-align:center}
+.n{margin:0;font:400 clamp(150px,34vw,340px)/.8 "Bebas Neue",Oswald,Impact,sans-serif;color:#e50914}
+h1{margin:28px 0 8px;font:600 clamp(28px,4.4vw,48px)/1.1 Oswald,"Arial Narrow",Arial,sans-serif;text-transform:uppercase}
+p{margin:0 0 28px;max-width:44ch;color:#e5e5e5}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:4px;background:#fff;color:#000;font-weight:500;text-decoration:none}
+.btn:hover{background:#ffffffc0}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+</style>
+</head>
+<body>
+<a class="logo" href="/julia-snisar-portfolio/">Julia Snisar</a>
+<main>
+ <p class="n" aria-hidden="true">404</p>
+ <h1>Такої сторінки немає</h1>
+ <p id="t">Можливо, посилання застаріло або в ньому є помилка. Усі роботи на головній.</p>
+ <a class="btn" href="/julia-snisar-portfolio/">На головну</a>
+</main>
+<script>
+// same page in Russian or English when the broken link points inside /ru/ or /en/
+{
+const T={
+ ru:['Страница не найдена — Julia Snisar','Такой страницы нет','Возможно, ссылка устарела или в ней есть ошибка. Все работы на главной.','На главную'],
+ en:['Page not found — Julia Snisar','This page does not exist','The link may be outdated or contain a typo. All the work is on the home page.','Go to the home page']
+};
+const l=(location.pathname.match(/^\/julia-snisar-portfolio\/(ru|en)(\/|$)/)||[])[1],t=T[l];
+if(t){
+ document.documentElement.lang=l;document.title=t[0];
+ document.querySelector('h1').textContent=t[1];document.querySelector('#t').textContent=t[2];
+ const b=document.querySelector('.btn');b.textContent=t[3];
+ b.href=document.querySelector('.logo').href='/julia-snisar-portfolio/'+l+'/';
+}
+}
+</script>
+</body>
+</html>
